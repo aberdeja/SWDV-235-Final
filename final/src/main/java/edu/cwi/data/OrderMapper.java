@@ -14,4 +14,7 @@ public interface OrderMapper {
 
     @Select("SELECT order_id AS id, user_id AS userId, total_amount AS total FROM orders WHERE user_id = #{userId}")
     java.util.List<Order> getUserOrders(Long userId);
+
+    @Update("UPDATE orders SET total_amount = (SELECT COALESCE(SUM(total), 0) FROM order_items WHERE order_id = #{orderId}) WHERE order_id = #{orderId}")
+    int recalculateOrderTotal(Long orderId);
 }

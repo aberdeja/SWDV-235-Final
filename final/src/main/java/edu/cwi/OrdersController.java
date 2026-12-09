@@ -212,6 +212,7 @@ public class OrdersController {
                 return;
             }
 
+            orderMapper.recalculateOrderTotal(submittedItem.getOrderId());
             ctx.redirect("/orders/" + submittedItem.getOrderId());
         } catch (NumberFormatException e) {
             ctx.status(400).html("Order ID, quantity, and price must be valid numbers");
@@ -259,6 +260,7 @@ public class OrdersController {
                     return;
                 }
 
+                orderMapper.recalculateOrderTotal(order.getId());
                 ctx.status(200).json(java.util.Map.of("deleted", true, "orderId", order.getId()));
             } catch (RuntimeException e) {
                 Throwable cause = e.getCause() == null ? e : e.getCause();
