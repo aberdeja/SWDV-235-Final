@@ -42,15 +42,31 @@ public class App {
         Javalin app = Javalin.create(config -> {
             config.fileRenderer(new JavalinJte(templateEngine));
 
-            config.routes.get("/", ctx -> ctx.result("User Registration and Login API"));
+            config.routes.get("/", ctx -> ctx.html(
+                    "<!doctype html><html><head><title>Online Orders</title></head><body>"
+                    + "<h1>Online Orders</h1><p><a href=\"/register\">Register</a></p>"
+                    + "<p><a href=\"/login\">Login</a></p></body></html>"));
 
             config.routes.get("/login", ctx -> ctx.html(
                     "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Login</title></head>"
                     + "<body><h1>Login</h1><form method=\"post\" action=\"/login\">"
                     + "<label>Username<input type=\"text\" name=\"username\" required></label>"
                     + "<label>Password<input type=\"password\" name=\"password\" required></label>"
-                    + "<button type=\"submit\">Login</button></form></body></html>"));
+                    + "<button type=\"submit\">Login</button></form>"
+                    + "<p><a href=\"/register\">Create an account</a></p></body></html>"));
             config.routes.post("/login", usersController::authenticateUser);
+
+            config.routes.get("/register", ctx -> ctx.html(
+                    "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Register</title></head>"
+                    + "<body><h1>Register</h1><form method=\"post\" action=\"/register\">"
+                    + "<label>Username <input type=\"text\" name=\"username\" required></label><br>"
+                    + "<label>Email <input type=\"email\" name=\"email\" required></label><br>"
+                    + "<label>Password <input type=\"password\" name=\"password\" required></label><br>"
+                    + "<label>First Name <input type=\"text\" name=\"firstName\"></label><br>"
+                    + "<label>Last Name <input type=\"text\" name=\"lastName\"></label><br>"
+                    + "<input type=\"hidden\" name=\"role\" value=\"CUSTOMER\">"
+                    + "<button type=\"submit\">Register</button>"
+                    + "</form><p><a href=\"/login\">Already have an account? Login</a></p></body></html>"));
 
             config.routes.beforeMatched("/orders", ctx -> {
                 Object role = ctx.cookieStore().get("role");

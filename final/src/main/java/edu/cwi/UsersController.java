@@ -57,7 +57,20 @@ public class UsersController {
     }
 
     public void create(Context ctx) {
-        User submittedUser = ctx.bodyAsClass(User.class);
+        User submittedUser;
+        String contentType = ctx.header("Content-Type");
+
+        if (contentType != null && contentType.toLowerCase().contains("application/x-www-form-urlencoded")) {
+            submittedUser = new User();
+            submittedUser.setUsername(ctx.formParam("username"));
+            submittedUser.setEmail(ctx.formParam("email"));
+            submittedUser.setPassword(ctx.formParam("password"));
+            submittedUser.setFirstName(ctx.formParam("firstName"));
+            submittedUser.setLastName(ctx.formParam("lastName"));
+            submittedUser.setRole(ctx.formParam("role") == null ? "CUSTOMER" : ctx.formParam("role"));
+        } else {
+            submittedUser = ctx.bodyAsClass(User.class);
+        }
 
         if (submittedUser.getUsername() == null || submittedUser.getUsername().isBlank()
                 || submittedUser.getEmail() == null || submittedUser.getEmail().isBlank()
